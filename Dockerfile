@@ -55,6 +55,7 @@ COPY ./config/x/.xprofile /etc/skel/.xprofile
 ##
 RUN apt-get install -y xrdp
 COPY ./config/xrdp/startwm.sh /etc/xrdp/startwm.sh
+RUN chmod +x /etc/xrdp/startwm.sh
 
 
 ##
