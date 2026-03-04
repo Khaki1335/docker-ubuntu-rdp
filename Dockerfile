@@ -13,13 +13,6 @@ RUN apt-get update && \
 
 
 ##
-# Hostname setting
-##
-ARG HOSTNAME="ubuntu-rdp"
-ENV HOSTNAME=${HOSTNAME}
-
-
-##
 # Locale and language setting
 ##
 RUN apt-get install -y \
@@ -65,19 +58,6 @@ RUN apt-get install -y supervisor
 COPY ./config/supervisor/main.conf /etc/supervisor/conf.d/main.conf
 
 ##
-# User setting
-##
-ARG USERNAME="user"
-ENV USERNAME=${USERNAME}
-ARG USER_PASSWORD="password"
-ENV USER_PASSWORD=${USER_PASSWORD}
-
-RUN useradd -m ${USERNAME} -s /bin/bash && \
-    gpasswd -a ${USERNAME} sudo && \
-    echo ${USERNAME}:${USER_PASSWORD} | chpasswd
-
-
-##
 # Preinstall software
 ##
 
@@ -102,5 +82,11 @@ RUN apt-get clean && \
     apt-get autoremove && \
     rm -rf /var/cache/apt/archives/* /var/lib/apt/lists/*
 
+##
+# Entrypoint settings
+##
+COPY entrypoint.sh /usr/bin/entrypoint.sh
+RUN chmod +x /usr/bin/entrypoint.sh
+
 EXPOSE 3389
-CMD ["bash", "-c", "/usr/bin/supervisord -c /etc/supervisor/supervisord.conf"]
+ENTRYPOINT ["/usr/bin/entrypoint.sh"]
