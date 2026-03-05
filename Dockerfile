@@ -2,9 +2,8 @@ FROM ubuntu:24.04
 ##
 # Common setting
 ##
-ENV DEBIAN_FRONTED=nointeractive
 
-RUN apt-get update && \
+RUN DEBIAN_FRONTEND=noninteractive apt-get update && \
     apt-get upgrade -y && \
     apt-get install -y \
         openssl \
@@ -15,7 +14,7 @@ RUN apt-get update && \
 ##
 # Locale and language setting
 ##
-RUN apt-get install -y \
+RUN DEBIAN_FRONTEND=noninteractive apt-get install -y \
         fonts-takao \
         ibus-mozc \
         language-pack-ja \
@@ -35,7 +34,7 @@ RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && \
 ##
 # Desktop setting
 ##
-RUN apt-get install -y \
+RUN DEBIAN_FRONTEND=noninteractive apt-get install -y \
     dbus-x11 \
     xfce4 \
     xfce4-goodies \
@@ -46,7 +45,7 @@ COPY ./config/x/.xprofile /etc/skel/.xprofile
 ##
 # RDP setting
 ##
-RUN apt-get install -y xrdp
+RUN DEBIAN_FRONTEND=noninteractive apt-get install -y xrdp
 COPY ./config/xrdp/startwm.sh /etc/xrdp/startwm.sh
 RUN chmod +x /etc/xrdp/startwm.sh
 
@@ -54,7 +53,7 @@ RUN chmod +x /etc/xrdp/startwm.sh
 ##
 # Supervisor setting
 ##
-RUN apt-get install -y supervisor
+RUN DEBIAN_FRONTEND=noninteractive apt-get install -y supervisor
 COPY ./config/supervisor/main.conf /etc/supervisor/conf.d/main.conf
 
 ##
@@ -68,7 +67,7 @@ RUN wget -q https://packages.mozilla.org/apt/repo-signing-key.gpg -O- | sudo tee
 COPY ./config/apt/sources/* /etc/apt/sources.list.d/
 COPY ./config/apt/preferences/* /etc/apt/preferences.d/
 
-RUN apt-get update && \
+RUN DEBIAN_FRONTEND=noninteractive apt-get update && \
     apt-get install -y \
         git \
         tig \
@@ -78,7 +77,7 @@ RUN apt-get update && \
 ##
 # Cleanup
 ##
-RUN apt-get clean && \
+RUN DEBIAN_FRONTEND=noninteractive apt-get clean && \
     apt-get autoremove && \
     rm -rf /var/cache/apt/archives/* /var/lib/apt/lists/*
 
