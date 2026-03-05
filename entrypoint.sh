@@ -1,12 +1,6 @@
 #!/bin/bash
 
 ##
-# Hostname setting
-##
-HOSTNAME=${HOSTNAME:-"ubuntu-rdp"}
-
-
-##
 # User settings
 ##
 USERNAME=${USERNAME:-"user"}
