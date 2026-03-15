@@ -17,6 +17,7 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get update && \
 RUN DEBIAN_FRONTEND=noninteractive apt-get install -y \
         fonts-takao \
         ibus-mozc \
+        mozc-utils-gui \
         language-pack-ja \
         language-pack-ja-base
 
