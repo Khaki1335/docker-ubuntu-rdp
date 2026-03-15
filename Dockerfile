@@ -14,12 +14,15 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get update && \
 ##
 # Locale and language setting
 ##
-RUN DEBIAN_FRONTEND=noninteractive apt-get install -y \
+RUN DEBIAN_FRONTEND=noninteractive apt-get update && \
+    apt-get install -y \
         fonts-takao \
         ibus-mozc \
         mozc-utils-gui \
         language-pack-ja \
-        language-pack-ja-base
+        language-pack-ja-base && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
 
 ARG LANG="ja_JP.UTF-8"
 ARG TZ="Asia/Tokyo"
@@ -35,18 +38,24 @@ RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && \
 ##
 # Desktop setting
 ##
-RUN DEBIAN_FRONTEND=noninteractive apt-get install -y \
+RUN DEBIAN_FRONTEND=noninteractive apt-get update && \
+    apt-get install -y \
     dbus-x11 \
     xfce4 \
     xfce4-goodies \
-    xfce4-terminal
+    xfce4-terminal && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
 COPY ./config/x/.xprofile /etc/skel/.xprofile
 
 
 ##
 # RDP setting
 ##
-RUN DEBIAN_FRONTEND=noninteractive apt-get install -y xrdp
+RUN DEBIAN_FRONTEND=noninteractive apt-get update && \
+    apt-get install -y xrdp && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
 COPY ./config/xrdp/startwm.sh /etc/xrdp/startwm.sh
 RUN chmod +x /etc/xrdp/startwm.sh
 
@@ -54,7 +63,10 @@ RUN chmod +x /etc/xrdp/startwm.sh
 ##
 # Supervisor setting
 ##
-RUN DEBIAN_FRONTEND=noninteractive apt-get install -y supervisor
+RUN DEBIAN_FRONTEND=noninteractive apt-get update && \
+    apt-get install -y supervisor && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
 COPY ./config/supervisor/main.conf /etc/supervisor/conf.d/main.conf
 
 ##
@@ -73,14 +85,14 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get update && \
         git \
         tig \
         firefox \
-        vim
+        vim && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
 
 ##
 # Cleanup
 ##
-RUN DEBIAN_FRONTEND=noninteractive apt-get clean && \
-    apt-get autoremove && \
-    rm -rf /var/cache/apt/archives/* /var/lib/apt/lists/*
+RUN DEBIAN_FRONTEND=noninteractive apt-get autoremove
 
 ##
 # Entrypoint settings
